@@ -1,0 +1,6 @@
+{
+  "isolated_native_guard_scenarios": 5,
+  "duplicate_dll_copies": 5,
+  "concurrent_claim_attempts": 20,
+  "test_exports_absent_from_production": true
+}

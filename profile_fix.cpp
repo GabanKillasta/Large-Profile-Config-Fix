@@ -7,6 +7,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include <atomic>
 #include "MinHook.h"
 
 namespace profilefix {
@@ -36,7 +37,25 @@ ConfigPath configPath = nullptr;
 ApplyConfig applyConfig = nullptr;
 void* hookTarget = nullptr;
 Sys* sys = nullptr;
-bool attempted = false;
+std::atomic<bool> attempted{false};
+HANDLE processClaim = nullptr;
+
+bool ClaimProcess() {
+    wchar_t name[96]{};
+    swprintf_s(name, L"Local\\Gaban.ProfileConfigFix.v1.%lu", GetCurrentProcessId());
+    HANDLE claim = CreateMutexW(nullptr, FALSE, name);
+    const DWORD error = GetLastError();
+    if (!claim) return false;
+    if (error == ERROR_ALREADY_EXISTS) { CloseHandle(claim); return false; }
+    // The retained handle makes this claim atomic across DLL copies, package
+    // paths and initialization threads. It is scoped to this game process.
+    processClaim = claim;
+    return true;
+}
+
+void ReleaseClaim() {
+    if (processClaim) { CloseHandle(processClaim); processClaim = nullptr; }
+}
 
 void Log(const char* message) {
     if (sys) sys->Log(0, 0, const_cast<char*>(message));
@@ -117,25 +136,25 @@ void ReadConfigHook(int kind) {
 }
 
 void Install(HMODULE engine) {
-    if (attempted) return;
-    attempted = true;
-    if (!HashMatches(engine)) { Log("[PROFILE_FIX] Unsupported engine hash; no hook installed"); return; }
+    if (attempted.exchange(true)) return;
+    if (!ClaimProcess()) { Log("[PROFILE_FIX] Another bundled copy already owns the config fix; this copy is idle"); return; }
+    if (!HashMatches(engine)) { ReleaseClaim(); Log("[PROFILE_FIX] Unsupported engine hash; no hook installed"); return; }
     auto* base = reinterpret_cast<unsigned char*>(engine);
     const unsigned char entry[] = {0xb8, 0x38, 0x44, 0x00, 0x00, 0xe8};
     const unsigned char limit[] = {0x48, 0x3d, 0xff, 0x3f, 0x00, 0x00};
     if (memcmp(base + 0x154430, entry, sizeof(entry)) || memcmp(base + 0x15449e, limit, sizeof(limit))) {
-        Log("[PROFILE_FIX] Config reader signature mismatch; no hook installed"); return;
+        ReleaseClaim(); Log("[PROFILE_FIX] Config reader signature mismatch; no hook installed"); return;
     }
     MH_STATUS result = MH_Initialize();
-    if (result != MH_OK && result != MH_ERROR_ALREADY_INITIALIZED) { Log("[PROFILE_FIX] Hook initialization failed"); return; }
+    if (result != MH_OK && result != MH_ERROR_ALREADY_INITIALIZED) { ReleaseClaim(); Log("[PROFILE_FIX] Hook initialization failed"); return; }
     configPath = reinterpret_cast<ConfigPath>(base + 0x152520);
     applyConfig = reinterpret_cast<ApplyConfig>(base + 0x121080);
     hookTarget = base + 0x154430;
     if (MH_CreateHook(hookTarget, reinterpret_cast<void*>(&ReadConfigHook), reinterpret_cast<void**>(&original)) != MH_OK) {
-        hookTarget = nullptr; Log("[PROFILE_FIX] Config hook creation failed"); return;
+        hookTarget = nullptr; ReleaseClaim(); Log("[PROFILE_FIX] Config hook creation failed"); return;
     }
     if (MH_EnableHook(hookTarget) != MH_OK) {
-        MH_RemoveHook(hookTarget); hookTarget = nullptr; Log("[PROFILE_FIX] Config hook activation failed"); return;
+        MH_RemoveHook(hookTarget); hookTarget = nullptr; ReleaseClaim(); Log("[PROFILE_FIX] Config hook activation failed"); return;
     }
     Log("[PROFILE_FIX] Config reader installed; large local profiles use retail parser with bounded heap storage");
 }
@@ -199,3 +218,11 @@ extern "C" __declspec(dllexport) int ProfileFixSelfTest(const char* largePath, c
     failed += ReadLargeConfig(1, "__missing_profile_fixture__.cfg", text);
     return failed;
 }
+
+#ifdef PROFILE_FIX_TEST
+// Test-only exports let isolated DLL copies exercise the real OS claim without
+// loading Titanfall, patching engine code or touching the player's profile.
+extern "C" __declspec(dllexport) int ProfileFixTestClaim() { return profilefix::ClaimProcess() ? 1 : 0; }
+extern "C" __declspec(dllexport) void ProfileFixTestRelease() { profilefix::ReleaseClaim(); }
+extern "C" __declspec(dllexport) void ProfileFixTestRejectEngine() { profilefix::Install(GetModuleHandleW(nullptr)); }
+#endif

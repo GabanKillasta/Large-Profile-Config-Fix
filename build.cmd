@@ -15,6 +15,10 @@ cl /nologo /W3 /O2 /MT /Iminhook\include /c minhook\src\buffer.c minhook\src\hoo
 if errorlevel 1 goto failed
 cl /nologo /std:c++17 /W4 /WX /O2 /MT /EHsc /LD /Iminhook\include profile_fix.cpp build\buffer.obj build\hook.obj build\trampoline.obj build\hde64.obj /Fe:build\ProfileConfigFix.dll /Fo:build\profile_fix.obj /link advapi32.lib /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO /IMPLIB:build\ProfileConfigFix.lib
 if errorlevel 1 goto failed
+if /i not "%~1"=="test" goto done
+cl /nologo /std:c++17 /W4 /WX /O2 /MT /EHsc /LD /DPROFILE_FIX_TEST /Iminhook\include profile_fix.cpp build\buffer.obj build\hook.obj build\trampoline.obj build\hde64.obj /Fe:build\ProfileConfigFix-Test.dll /Fo:build\profile_fix_test.obj /link advapi32.lib /DYNAMICBASE /NXCOMPAT /INCREMENTAL:NO /IMPLIB:build\ProfileConfigFix-Test.lib
+if errorlevel 1 goto failed
+:done
 popd
 exit /b 0
 :missing
