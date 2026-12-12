@@ -1,0 +1,41 @@
+{
+  "package": "Large_Profile_Config_Fix",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 102,
+      "sha256": "4ff0c616a7311e12e64c8a72876414cdcbf351ad5d440a95e21253ce96246b29"
+    },
+    {
+      "path": "icon.png",
+      "bytes": 124808,
+      "sha256": "7937714050b354f40468d9e2cd91fa65df11d266aef1f65e526fb3c9d965232a"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 314,
+      "sha256": "cd41a2fac594f66a0414bdade5812a6be3bbf9c7f66198f96f14e86a7348c445"
+    },
+    {
+      "path": "MinHook-LICENSE.txt",
+      "bytes": 4446,
+      "sha256": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335"
+    },
+    {
+      "path": "mod.json",
+      "bytes": 279,
+      "sha256": "ff7b69aa06c8cb92f110da0a17b8b516c318a4c65e5781e91d0b6e6d8872e44c"
+    },
+    {
+      "path": "plugins/ProfileConfigFix.dll",
+      "bytes": 172544,
+      "sha256": "739aefb6aced559a1c5fe2d5882414851c42ebcdaf4db0de8737806b15ad0f33"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1486,
+      "sha256": "c566fdc3f05142647d1992ae8072fcc0fc64c34d2a4ce98239e567b0813a88f9"
+    }
+  ]
+}

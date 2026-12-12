@@ -1,0 +1,8 @@
+{
+  "self_test_failures": 0,
+  "policy_and_file_checks": 15,
+  "retail_engine_sha256_verified": false,
+  "retail_limit": 16383,
+  "original_parser_call_verified": false,
+  "dll_sha256": "e521822794b7f0adfeffd525305705094c650dd2d9114f161257e9c432aaa73d"
+}

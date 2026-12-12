@@ -1,0 +1,6 @@
+* text=auto
+*.cpp -text
+*.inc -text
+*.nut -text
+*.gnut -text
+*.png binary
