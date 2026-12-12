@@ -1,7 +1,7 @@
 {
   "Name": "Gaban.LargeProfileConfigFix",
   "Description": "Loads local settings and player profiles beyond the retail 16383-byte read limit. Preserves the normal configuration parser and save behavior.",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "RequiredOnClient": false,
   "LoadPriority": 0
 }

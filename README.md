@@ -18,3 +18,5 @@ This project is AI-assisted. Third-party artwork and code retain their original 
 ## Repository and downloads
 
 Text scripts and metadata are in `package/`. Complete install/upload ZIPs are attached to this repository's GitHub releases, including binary textures/models that are too large for ordinary Git commits. `ASSET_INDEX.json` records every payload file and SHA-256. Do not install the source tree as a complete mod without the matching release assets.
+
+Package icon: AI-generated artwork created for this mod. See `ICON-PROMPT.md`.

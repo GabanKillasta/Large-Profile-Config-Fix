@@ -14,3 +14,5 @@ The exact retail engine SHA-256 is checked before installing the hook: `58eb1a1b
 
 Verified with a real oversized profile, a clean exit and a restart retaining settings and existing consent. Uses MinHook; its license is bundled. Source and validation are on GitHub.
 This project is AI-assisted. Third-party artwork and code retain their original ownership and notices.
+
+Package icon: AI-generated artwork created for this mod.

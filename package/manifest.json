@@ -1,6 +1,6 @@
 {
   "name": "Large_Profile_Config_Fix",
-  "version_number": "1.0.0",
+  "version_number": "1.0.1",
   "website_url": "https://github.com/GabanKillasta/Large-Profile-Config-Fix",
   "description": "Loads large Titanfall 2 profiles so saved settings and Ion consent choices survive restarts.",
   "dependencies": [

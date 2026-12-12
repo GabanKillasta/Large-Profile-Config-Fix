@@ -1,21 +1,21 @@
 {
   "package": "Large_Profile_Config_Fix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 102,
-      "sha256": "4ff0c616a7311e12e64c8a72876414cdcbf351ad5d440a95e21253ce96246b29"
+      "bytes": 209,
+      "sha256": "b5048bd68cf0d974abb809581432524c202921747e7772e3a7f81ced1ada3005"
     },
     {
       "path": "icon.png",
-      "bytes": 124808,
-      "sha256": "7937714050b354f40468d9e2cd91fa65df11d266aef1f65e526fb3c9d965232a"
+      "bytes": 127522,
+      "sha256": "d31669ccaf04664c80be242108728760f099f1b945ba2bc42bbfaf8c4d9a98b7"
     },
     {
       "path": "manifest.json",
       "bytes": 314,
-      "sha256": "cd41a2fac594f66a0414bdade5812a6be3bbf9c7f66198f96f14e86a7348c445"
+      "sha256": "dfdb64b9d3b414a0398c4bb953305c17c9fd8691d53f9894ec51ddc73ffb4b1e"
     },
     {
       "path": "MinHook-LICENSE.txt",
@@ -25,7 +25,7 @@
     {
       "path": "mod.json",
       "bytes": 279,
-      "sha256": "ff7b69aa06c8cb92f110da0a17b8b516c318a4c65e5781e91d0b6e6d8872e44c"
+      "sha256": "215e0ecbc66c0d9d67fe1ddd1ba65d558987470c8aa40b7b0b8ea107ba93873e"
     },
     {
       "path": "plugins/ProfileConfigFix.dll",
@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1486,
-      "sha256": "c566fdc3f05142647d1992ae8072fcc0fc64c34d2a4ce98239e567b0813a88f9"
+      "bytes": 1544,
+      "sha256": "c08cbefad596fe69c4e111bf7ea977062bf1157e251a50558118f338f545ed2e"
     }
   ]
 }
